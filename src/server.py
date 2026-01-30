@@ -76,5 +76,8 @@ async def run_workflow_from_json(json_data: dict) -> Any:
     images = await comfy.process_workflow(workflow, {}, return_url=os.environ.get("RETURN_URL", "true").lower() == "true")
     return images
 
-if __name__ == "__main__":
+def main():
     mcp.run(transport=os.environ.get("MCP_TRANSPORT", "stdio"))
+
+if __name__ == "__main__":
+    main()
